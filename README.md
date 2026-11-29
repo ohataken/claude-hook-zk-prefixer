@@ -154,3 +154,5 @@ millisecond such as `%Y-%m-%dT%H%M%S%3f`.
   }
 }
 ```
+
+To save both, put all four hooks in the same `hooks` object.
