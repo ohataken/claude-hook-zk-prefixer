@@ -147,3 +147,10 @@ millisecond such as `%Y-%m-%dT%H%M%S%3f`.
 ```
 
 #### per turn
+
+```json
+{
+  "hooks": {
+  }
+}
+```
