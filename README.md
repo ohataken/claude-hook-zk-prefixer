@@ -95,7 +95,12 @@ A note with the same name is overwritten. `user_prompt_submit` and `stop` fire
 on every turn and several sessions can run at once, so use a format down to the
 millisecond such as `%Y-%m-%dT%H%M%S%3f`.
 
-### .claude/settings.json example
+### .claude/settings.json examples
+
+#### per session
+
+The light setup. A note is saved when a session starts and when it ends, so
+the vault grows by only two notes per session.
 
 ```json
 {
@@ -110,6 +115,29 @@ millisecond such as `%Y-%m-%dT%H%M%S%3f`.
         ]
       }
     ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "OBSIDIAN_VAULT_PATH=/path/to/vault claude-hook-zk-prefixer session_end '%Y-%m-%dT%H%M%S%3f'"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+#### per turn
+
+A note is saved for every prompt you submit and every response Claude
+finishes, so the vault grows by two notes per turn, far faster than the setup
+above.
+
+```json
+{
+  "hooks": {
     "UserPromptSubmit": [
       {
         "hooks": [
@@ -129,17 +157,9 @@ millisecond such as `%Y-%m-%dT%H%M%S%3f`.
           }
         ]
       }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "OBSIDIAN_VAULT_PATH=/path/to/vault claude-hook-zk-prefixer session_end '%Y-%m-%dT%H%M%S%3f'"
-          }
-        ]
-      }
     ]
   }
 }
 ```
+
+To save both, put all four hooks in the same `hooks` object.
