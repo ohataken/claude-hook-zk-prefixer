@@ -95,7 +95,9 @@ A note with the same name is overwritten. `user_prompt_submit` and `stop` fire
 on every turn and several sessions can run at once, so use a format down to the
 millisecond such as `%Y-%m-%dT%H%M%S%3f`.
 
-### .claude/settings.json example
+### .claude/settings.json examples
+
+#### per session
 
 ```json
 {
@@ -143,3 +145,5 @@ millisecond such as `%Y-%m-%dT%H%M%S%3f`.
   }
 }
 ```
+
+#### per turn
