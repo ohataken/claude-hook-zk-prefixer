@@ -99,6 +99,9 @@ millisecond such as `%Y-%m-%dT%H%M%S%3f`.
 
 #### per session
 
+The light setup. A note is saved when a session starts and when it ends, so
+the vault grows by only two notes per session.
+
 ```json
 {
   "hooks": {
@@ -127,6 +130,10 @@ millisecond such as `%Y-%m-%dT%H%M%S%3f`.
 ```
 
 #### per turn
+
+A note is saved for every prompt you submit and every response Claude
+finishes, so the vault grows by two notes per turn, far faster than the setup
+above.
 
 ```json
 {
